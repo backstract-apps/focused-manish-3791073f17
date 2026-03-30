@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: focused-manish-3791073f17-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-85aeb7-coll-8418662570bd44f99e7de6f7391acf0c/ # e.g. /infallible-naveen-... focused-manish-3791073f17/
+  scaleTargetRef:
+    name: focused-manish-3791073f17-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: focused-manish-3791073f17-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
